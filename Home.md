@@ -1,17 +1,21 @@
 ## Non-overlapped Implication
-* The non-overlapped implication is denoted by the symbol |=>.
+* The non-overlapped implication is denoted by the symbol `|=>`.
 * If there is a match on the antecedent, then the consequent expression is evaluated in the next clock cycle.
 * Below property checks that, if signal “a” is high on a given positive clock edge, then signal “b” should be high on the next clock edge.
 
-
+**Example :-**  
 `property p;`  
 `@(posedge clk) a |=>b;  `  
 `endproperty  `  
 `a: assert property( p );`  
+ 
+![NOI](https://user-images.githubusercontent.com/113416660/194479830-28ba2119-5689-4dcd-8168-0a9997c03476.png)
+
 
 ### The implication with a fixed delay on the consequent
-*Below property checks that, if signal “a” is high on a given positive clock edge, then signal “b” should be high after 2 clock cycles.
-
+* Below property checks that, if signal “a” is high on a given positive clock edge, then signal “b” should be high after 2 clock cycles.
+* Fixed delay can be denoted as `##n` here n will specify the time.  
+**Example:-**  
 `property p;`  
 `@(posedge clk) a |=> ##2 b;`  
 `endproperty`  

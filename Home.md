@@ -20,6 +20,8 @@
 `@(posedge clk) a |=> ##2 b;`  
 `endproperty`  
 `a: assert property(p);`  
+![Fixed_delay](https://user-images.githubusercontent.com/113416660/194690924-c2068c21-e138-4561-8c4b-8e5648dfed9d.png)
+  
 
 ### The implication with a sequence as an antecedent
 * Below property checks that, if the sequence seq_1 is true on a given positive edge of the clock, then start checking the seq_2 (“d” should be low, 2 clock cycles after seq_1 is true).

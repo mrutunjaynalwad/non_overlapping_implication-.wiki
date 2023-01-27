@@ -19,7 +19,7 @@ The I2C protocol is broken up into frames. Communication starts from the control
 
 ![Read_Write_bit](https://user-images.githubusercontent.com/113416660/215015535-094e69f6-203c-4719-815b-3bdc13f70849.png)  
 
-## Acknowledge Bit  
+## Acknowledge Bit For Address Frames 
 
 * After any byte of communication between the controller device and the target device, one more bit is used to verify the communication was successful. At the end of the address byte communication, the target device pulls down the SDA during the SCL pulse to indicate that it understood that it was being contacted by the controller. This is known as an ACKT or acknowledge bit for the target. If this bit is high, then no target device understood that it was being contacted and the communication was unsuccessful. If the bit is high, this is known as a NACK and there was no acknowledge bit.  
 

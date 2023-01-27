@@ -1,5 +1,3 @@
- # I2C Timing Diagram 
-
 The I2C protocol is broken up into frames. Communication starts from the controller device with an address frame. The address frame is followed by one or more data frames consisting of one byte. Each frame also has an acknowledge bit to ensure that the target device or controller device has received communication.
 
 ## Start Condition:-

@@ -22,6 +22,12 @@ The I2C protocol is broken up into frames. Communication starts from the control
 ## Acknowledge Bit For Address Frames 
 
 * After any byte of communication between the controller device and the target device, one more bit is used to verify the communication was successful. At the end of the address byte communication, the target device pulls down the SDA during the SCL pulse to indicate that it understood that it was being contacted by the controller. This is known as an ACKT or acknowledge bit for the target. If this bit is high, then no target device understood that it was being contacted and the communication was unsuccessful. If the bit is high, this is known as a NACK and there was no acknowledge bit.  
+* When SDA remains HIGH during this ninth clock pulse, this is defined as the Not Acknowledge signal. The controller can then generate either a STOP condition to abort the transfer, or a repeated START condition to start a new transfer. There are five conditions that lead to the generation of a NACK:
+1. No receiver is present on the bus with the transmitted address so there is no device to respond with an acknowledge.  
+2. The receiver is unable to receive or transmit because it is performing some real-time function and is not ready to start communication with the controller.
+3. During the transfer, the receiver gets data or commands that it does not understand.
+4. During the transfer, the receiver cannot receive any more data bytes.
+5. A controller-receiver must signal the end of the transfer to the target transmitter.
 
 ![Acknowledge_Bit](https://user-images.githubusercontent.com/113416660/215015900-492d377b-9d27-43e2-85b3-eb931931ceaa.png)  
 
@@ -34,7 +40,8 @@ The I2C protocol is broken up into frames. Communication starts from the control
 ## Acknowledge For Data Frames
 
 * After the data byte is transferred, there is another ACKT, or acknowledge from the target. If the data byte is a write to the device, then the target device pulls the SDA low to ACKnowledge the transfer.
-* If the data byte is a read from the device, the controller pulls the SDA low for an ACKC, or acknowledge from the controller, to acknowledge the receipt of the data.  
+* If the data byte is a read from the device, the controller pulls the SDA low for an ACKC, or acknowledge from the controller, to acknowledge the receipt of the data.   
+ 
 
 ![Ack_for_data_farmes](https://user-images.githubusercontent.com/113416660/215016773-1b13d07e-a7dc-4237-8402-fdb6d43eeb31.png)  
 

@@ -15,7 +15,7 @@ I2C is multi-master multi-slave.
 it is half duplex (either master or slave can send data at same time through SDA line). either read or write operation possible via bus at a single time. 
 
 
-Block Diagram: 
+**Block Diagram:**
 ![diagram_i2c](https://user-images.githubusercontent.com/110448382/215161366-b939f561-fb2a-4e80-bab1-8fbc83b4268b.png)  
 
                          Figure 2: Diagram of I2C communication protocol

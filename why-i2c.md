@@ -4,7 +4,8 @@ why one might want to communicate over I2C, you must first compare it to the oth
 
 **What's Wrong with Serial UART Ports?**    
 
-![image](https://user-images.githubusercontent.com/110484152/215242971-10b2d431-daa0-4f3c-af21-c99c45a30291.png)  
+<img src="https://user-images.githubusercontent.com/110484152/215242971-10b2d431-daa0-4f3c-af21-c99c45a30291.png" width="600" height="200">
+ 
 
                                          Block diagram of an asynchronous serial system.  
 
@@ -18,7 +19,7 @@ Finally, data rate is an issue. While there is no theoretical limit to asynchron
 
 **What's Wrong with SPI?**  
 
-![image](https://user-images.githubusercontent.com/110484152/215243014-f632cf1d-cc9f-4fe1-8099-2a65ca68169a.png)  
+ <img src="https://user-images.githubusercontent.com/110484152/215243014-f632cf1d-cc9f-4fe1-8099-2a65ca68169a.png" width="400" height="250">
 
                                                    Block diagram of an SPI system.  
 
@@ -30,8 +31,8 @@ SPI is good for high data rate full-duplex (simultaneous sending and receiving o
 
 **Enter I2C - The Best of Both protocols!**  
 
-![image](https://user-images.githubusercontent.com/110484152/215243303-30006d03-5a1f-4d28-8de5-b0123dfe4f7c.png)  
- 
+   <img src="https://user-images.githubusercontent.com/110484152/215243303-30006d03-5a1f-4d28-8de5-b0123dfe4f7c.png" width="400" height="200">  
+
                                                   Block diagram of an I2C system  
 
 I2C requires a mere two wires, like asynchronous serial, but those two wires can support up to 1008 peripheral devices. Also, unlike SPI, I2C can support a multi-controller system, allowing more than one controller to communicate with all peripheral devices on the bus (although the controller devices can't talk to each other over the bus and must take turns using the bus lines).
